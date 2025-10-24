@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISEMED 21 DE OCTUBRE — Presentación Oficial</title>
+  <style>
+    :root{
+      --bg-1: #eaf8ff;
+      --celeste-1: #bff0ff;
+      --celeste-2: #66d9ff;
+      --celeste-3: #0aa1dc;
+      --ink: #0f1724;
+      --muted: #64748b;
+      --card: #ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);
+      background:linear-gradient(180deg,var(--bg-1),#f2fbff)}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    header{position:fixed;left:0;right:0;top:0;z-index:1000;padding:12px 28px;background:transparent}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(6px)}
+    .hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(102,217,255,0.18),rgba(11,161,220,0.12))}
+    #particles{position:absolute;inset:0;z-index:1}
+    .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;padding:36px;text-align:center}
+    .logo-plate{width:160px;height:160px;border-radius:20px;background:linear-gradient(180deg,var(--celeste-1),var(--celeste-2));
+      display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(10,40,80,0.12);transition:transform .45s}
+    .logo-plate img{width:85%;height:85%;object-fit:contain;border-radius:12px}
+    .logo-plate:hover{transform:translateY(-6px) rotate(-2deg)}
+    .title{color:var(--celeste-3);font-size:32px;font-weight:800}
+    .subtitle{color:var(--muted);max-width:820px}
+    .btn{background:var(--celeste-3);color:white;padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(10,120,180,0.12)}
+    .btn.ghost{background:transparent;color:var(--celeste-3);border:2px solid rgba(10,120,180,0.08)}
+    main{margin-top:calc(100vh - 60px);padding-top:40px}
+    section{padding:48px 0}
+    .section-title{font-size:22px;color:var(--celeste-3);margin-bottom:8px}
+    .section-desc{color:var(--muted);margin-bottom:18px}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 12px 30px rgba(10,30,60,0.06)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    /* sustituir la regla .course por esta para cubrir <div class="course"> y <a class="course"> */
+    .course, a.course{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff,#fbfeff);
+      border:1px solid rgba(10,30,60,0.03);
+      transition:transform .28s;
+      color:inherit;            /* evita color azul */
+      text-decoration:none;     /* quita subrayado */
+    }
+    a.course{ cursor:pointer; } /* si es enlace */
+    .course:hover, a.course:hover{ transform:translateY(-6px); text-decoration:none; }
+    .course .icon, a.course .icon{ width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,var(--celeste-1),var(--celeste-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white }
+    .career-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px}
+    .career-header{display:flex;align-items:center;gap:12px}
+    .career-header .chip{background:linear-gradient(90deg,var(--celeste-2),var(--celeste-3));padding:8px 12px;border-radius:999px;color:white;font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .25s}
+    .gallery img:hover{transform:scale(1.03)}
+    .contact-wrap{display:flex;justify-content:center}
+    #formContact {max-width:500px; width:100%;}
+    input,textarea,select{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #e6f2fb;background:#fbfeff}
+    textarea{min-height:140px}
+    .modal{position:fixed;inset:0;background:rgba(10,15,25,0.6);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .2s;z-index:1600}
+    .modal.open{visibility:visible;opacity:1}
+    .modal img{max-width:92%;max-height:86%;border-radius:12px}
+    footer{text-align:center;color:var(--muted);padding:28px}
+
+    /* --- NUEVOS ESTILOS --- */
+    /* Centrar título y descripción de contacto */
+    #contacto .section-title,
+    #contacto .section-desc {
+      text-align: center;
+    }
+    
+    a.career-card {
+      color: inherit;           /* hereda el color del texto */
+      text-decoration: none;    /* quita subrayado */
+      display: flex;            /* mantiene el layout de .career-card */
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 12px;
+      transition: transform .28s, box-shadow .18s;
+    }
+    a.career-card:hover { 
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(10,30,60,0.06);
+      text-decoration: none;
+    }
+    /* foco visible para navegación por teclado */
+    a.career-card:focus {
+      outline: 3px solid rgba(10,161,220,0.18);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div style="font-weight:800">ISEMED 21 DE OCTUBRE</div>
+      <nav style="display:flex;gap:12px;align-items:center">
+        <button class="btn ghost" onclick="document.getElementById('carreras').scrollIntoView({behavior:'smooth'})">Carreras</button>
+        <button class="btn ghost" onclick="document.getElementById('galeria').scrollIntoView({behavior:'smooth'})">Galería</button>
+        <button class="btn ghost" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contacto</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="particles"></canvas>
+    <div class="hero-inner">
+      <div class="logo-plate"><img src="IMG/ISEMED LOGO.jpg" alt="Logo ISEMED"></div>
+      <div class="title">ISEMED 21 DE OCTUBRE</div>
+      <div class="subtitle">Formación técnica y humana para una comunidad resiliente y emprendedora.</div>
+      <div><button class="btn" onclick="document.getElementById('cursos').scrollIntoView({behavior:'smooth'})">Explorar</button></div>
+      <div id="welcomeText" style="margin-top:8px;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,0.9);
+      font-weight:700;color:var(--celeste-3);box-shadow:0 8px 24px rgba(10,50,90,0.06)"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- CURSOS -->
+    <section id="cursos">
+      <h2 class="section-title">Cursos (7° - 10°)</h2>
+      <p class="section-desc">Educación con enfoque técnico y humano.</p>
+      <div class="grid">
+        <a class="course card" href="SUB-PAGINAS/grado7.html"><div class="icon">7</div><div><h4>7° Grado</h4><p>Bases en comunicación, matemáticas y ciencias.</p></div></a>
+        <a class="course card" href="SUB-PAGINAS/grado8.html"><div class="icon">8</div><div><h4>8° Grado</h4><p>Proyectos integradores y programación básica.</p></div></a>
+        <a class="course card" href="SUB-PAGINAS/grado9.html"><div class="icon">9</div><div><h4>9° Grado</h4><p>Orientación técnica y electivas según intereses.</p></div></a>
+        <a class="course card" href="SUB-PAGINAS/grado10.html"><div class="icon">10</div><div><h4>10° Grado</h4><p>Prácticas y preparación para carreras técnicas.</p></div></a>
+      </div>
+    </section>
+
+    <!-- CARRERAS -->
+    <section id="carreras">
+      <h2 class="section-title">Carreras Técnicas</h2>
+      <p class="section-desc">Programas enfocados en empleabilidad y emprendimiento.</p>
+      <div class="grid">
+        <a class="career-card card" href="SUB-PAGINAS/administracion-empresas.html">
+          <div class="career-header">
+            <div class="chip">AE</div>
+            <div><h4>Administración de Empresas</h4></div>
+          </div>
+          <p>Gestión, contabilidad y liderazgo.</p>
+        </a>
+        <a class="career-card card" href="SUB-PAGINAS/informatica.html">
+          <div class="career-header">
+            <div class="chip">INF</div>
+            <div><h4>Informática</h4></div>
+          </div>
+          <p>Programación, redes y soporte técnico.</p>
+        </a>
+        <a class="career-card card" href="SUB-PAGINAS/salud-nutricion.html">
+          <div class="career-header">
+            <div class="chip">SN</div>
+            <div><h4>Salud y Nutrición</h4></div>
+          </div>
+          <p>Promoción de salud y bienestar.</p>
+        </a>
+        <a class="career-card card" href="SUB-PAGINAS/bachillerato-acelerado.html">
+          <div class="career-header">
+            <div class="chip">BA</div>
+            <div><h4>Bachillerato Acelerado</h4></div>
+          </div>
+          <p>Formación humanística y preparación académica acelerada.</p>
+        </a>
+        <a class="career-card card" href="SUB-PAGINAS/administracion-hotelera.html">
+          <div class="career-header">
+            <div class="chip">AH</div>
+            <div><h4>Administración Hotelera</h4></div>
+          </div>
+          <p>Administración, turismo, gestión y hospitalidad.</p>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+      <h2 class="section-title">Galería</h2>
+      <div class="gallery card">
+        <img src="IMG/ADIM DE EMPRESAS.jpg">
+        <img src="IMG/BACHHILLERTATO TECNICO PROFECIONA EN SALUD COMUNITARIA .jpg">
+        <img src="IMG/BTP EN INFORMATICA.jpg">
+        <img src="IMG/btp administracion hotelera.jpg">
+      </div>
+    </section>
+
+    <div class="modal" id="lightbox"><img src=""></div>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-desc">Escríbenos para más información o matrícula.</p>
+      <div class="contact-wrap">
+        <div class="card">
+          <form id="formContact">
+            <div class="row">
+              <input type="text" name="name" placeholder="Nombre completo" required>
+              <input type="email" name="e-mail" placeholder="Correo electrónico" required>
+            </div>
+            <div style="margin-top:8px">
+              <select name="grado" required>
+                <option value="">¿En qué grado se matriculará?</option>
+                <option>7° Grado</option><option>8° Grado</option><option>9° Grado</option>
+                <option>10° Grado</option><option>Administración</option><option>Informática</option><option>Salud y Nutrición</option><option>Administracion hotelera</option><option>bachillerato acelerado</option>
+              </select>
+            </div>
+            <textarea name="msg" placeholder="Mensaje o consulta" required></textarea>
+            <div style="margin-top:8px;text-align:right">
+              <button class="btn" type="submit">Enviar solicitud</button>
+            </div>
+            <div id="feedback" style="margin-top:8px;color:var(--muted)"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEOLOCALIZACIÓN -->
+    <section id="ubicacion">
+      <h2 class="section-title">Ubicación</h2>
+      <p class="section-desc">Encuéntranos en el mapa a través de Google Maps:</p>
+      <div class="card" style="padding:12px">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3757.6979984410114!2d-88.03865562722784!3d14.164597413642172!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6505c71c250e97%3A0x8e5bc1b8565a7850!2sInstituto%20Polivalente%2021%20De%20Octubre!5e1!3m2!1sen!2shn!4v1759800723288!5m2!1sen!2shn" 
+          width="100%" 
+          height="320" 
+          style="border:0; border-radius:10px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> ISEMED 21 DE OCTUBRE — Todos los derechos reservados</footer>
+  </main>
+
+  <script>
+    // Año actual
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    
+    const el = document.getElementById("welcomeText");
+    const h = new Date().getHours();
+    let saludo = h < 12 ? "Buenos días," : h < 18 ? "Buenas tardes," : "Buenas noches,";
+    el.textContent = `${saludo} le damos la bienvenida a ISEMED 21 DE OCTUBRE`;
+
+    // Animación de puntos 
+    const canvas = document.getElementById("particles"), ctx = canvas.getContext("2d");
+    let w, hgt;
+    function resize(){w=canvas.width=innerWidth;hgt=canvas.height=innerHeight;}
+    resize(); window.addEventListener("resize",resize);
+    const particles=[];for(let i=0;i<80;i++){particles.push({x:Math.random()*w,y:Math.random()*hgt/1.6,vx:(Math.random()-.5)*0.3,vy:(Math.random()-.5)*0.3,r:1+Math.random()*2,alpha:0.2+Math.random()*0.6});}
+    function draw(){ctx.clearRect(0,0,w,hgt);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=hgt/1.6;if(p.y>hgt/1.6)p.y=0;ctx.beginPath();ctx.fillStyle=`rgba(10,120,180,${p.alpha})`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(draw);}
+    draw();
+
+    // Lightbox
+    const lb=document.getElementById("lightbox"), img=lb.querySelector("img");
+    document.querySelectorAll(".gallery img").forEach(im=>im.addEventListener("click",()=>{img.src=im.src;lb.classList.add("open");}));
+    lb.addEventListener("click", e => { if (e.target !== img) lb.classList.remove("open"); });
+
+    // Formulario simulado
+    document.getElementById("formContact").addEventListener("submit", e => {
+      e.preventDefault();
+      const fb = document.getElementById("feedback");
+      fb.textContent = "Enviando...";
+      setTimeout(() => fb.textContent = "Solicitud enviada correctamente.", 1000);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
